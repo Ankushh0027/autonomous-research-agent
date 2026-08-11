@@ -1,6 +1,7 @@
 # 🔍 Autonomous Research Agent
 
-[![CI Status](https://github.com/your-username/research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/your-username/research-agent/actions)
+[![Live Demo](https://img.shields.io/badge/Demo-Live%20Streamlit%20App-red.svg?logo=streamlit)](https://autonomous-research-agent-graph.streamlit.app/)
+[![CI Status](https://github.com/Ankushh0027/autonomous-research-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/Ankushh0027/autonomous-research-agent/actions)
 [![Python Version](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://www.python.org/)
 [![LangGraph](https://img.shields.io/badge/Orchestration-LangGraph-orange.svg)](https://github.com/langchain-ai/langgraph)
 [![LLM](https://img.shields.io/badge/LLM-Groq%20Llama--3.3--70b-purple.svg)](https://console.groq.com/)
@@ -8,6 +9,8 @@
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 An agentic, self-correcting AI system that takes a complex research question, autonomously decomposes it into targeted sub-questions, searches the live web, synthesizes a fully cited markdown report, **critiques its own draft for gaps**, and loops back to refine missing angles — all with zero human intervention after the initial prompt.
+
+👉 **Live Demo**: [https://autonomous-research-agent-graph.streamlit.app/](https://autonomous-research-agent-graph.streamlit.app/)
 
 ---
 
@@ -121,19 +124,16 @@ An agentic, self-correcting AI system that takes a complex research question, au
 
 ## 🚀 Quickstart Guide
 
-### 1. Prerequisites
-- Python 3.11+ installed.
-- Free API keys from:
-  - [Groq Console](https://console.groq.com/keys)
-  - [Tavily AI Search](https://tavily.com/)
+### Live Web Application
+Try the deployed application directly: **[https://autonomous-research-agent-graph.streamlit.app/](https://autonomous-research-agent-graph.streamlit.app/)**
 
-### 2. Installation
+### Local Installation
 Clone the repository and install dependencies:
 
 ```bash
 # Clone repository
-git clone https://github.com/your-username/research-agent.git
-cd research-agent
+git clone https://github.com/Ankushh0027/autonomous-research-agent.git
+cd autonomous-research-agent
 
 # Create and activate virtual environment
 python -m venv .venv
@@ -146,7 +146,7 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 3. Environment Setup
+### Environment Setup
 Copy `.env.example` to `.env` and fill in your keys:
 
 ```bash
@@ -171,30 +171,8 @@ Run a research query directly from your terminal:
 python main.py "What are the latest breakthroughs in solid-state batteries in 2026?"
 ```
 
-**Sample Output:**
-```
-==========================================
-Starting Autonomous Research Agent
-Query: 'What are the latest breakthroughs in solid-state batteries in 2026?'
-==========================================
-
---- Final Sub-Questions Explored ---
- 1. What are the current advancements in solid-state battery technology?
- 2. What companies are leading solid-state battery commercialization in 2026?
- 3. What are the main benefits and challenges of solid-state vs liquid batteries?
-
---- Self-Correction Stats ---
- Loop Count: 1
- Critic Verdict: Sufficient
-
-==========================================
-FINAL RESEARCH REPORT
-==========================================
-...
-```
-
 ### Streamlit Web Dashboard
-Launch the interactive web UI:
+Launch the interactive web UI locally:
 
 ```bash
 streamlit run app.py
@@ -218,29 +196,13 @@ Run tests locally:
 pytest -v
 ```
 
-**Test Coverage Summary:**
-- **`test_planner.py`**: Clean JSON parsing, markdown-fenced JSON stripping, malformed JSON fallback to `[query]`, and critic feedback prompt injection.
-- **`test_critic.py`**: Verdict parsing ("sufficient"/"insufficient"), malformed fallback handling, and all 3 conditional routing branches in `route_after_critic`.
-- **`test_writer.py`**: Pure unit tests for `_format_material` URL deduplication + mocked `writer_node` execution.
-
 ---
 
 ## ☁️ Deployment
 
-### Streamlit Community Cloud (Free)
-1. Push your repository to GitHub.
-2. Go to [share.streamlit.io](https://share.streamlit.io/) and select your repository.
-3. In **Advanced Settings** -> **Secrets**, add:
-   ```toml
-   GROQ_API_KEY = "gsk_..."
-   TAVILY_API_KEY = "tvly-..."
-   ```
-4. Click **Deploy**.
-
-### Hugging Face Spaces (Free)
-1. Create a new Space on Hugging Face using the **Streamlit** SDK.
-2. Push your project repository to the HF Space remote.
-3. Add `GROQ_API_KEY` and `TAVILY_API_KEY` under **Space Settings -> Repository Secrets**.
+### Streamlit Community Cloud (Live)
+- App deployed at: **[autonomous-research-agent-graph.streamlit.app](https://autonomous-research-agent-graph.streamlit.app/)**
+- Auto-deploys on every commit pushed to `main`.
 
 ---
 
